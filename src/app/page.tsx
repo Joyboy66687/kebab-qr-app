@@ -3,8 +3,10 @@
 import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, Clock3, ExternalLink, Info, Minus, Plus, ShieldCheck, ShoppingBag, Sparkles, Star, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useApp } from "@/lib/app-context";
 import { menuCopy, translate } from "@/lib/translations";
+import { ConfigPreview, HeroVisual } from "@/components/luxury-visual";
 import type { MenuItem, Order, OrderLine } from "@/lib/types";
 
 type Customization = { size: string; meat: string; sauce: string; modifiers: string[] };
@@ -172,21 +174,27 @@ function MenuPage() {
     }
   };
 
-  if (!loaded) return <main className="min-h-screen" />;
+  if (!loaded) return <main className="client-luxury min-h-screen px-4 py-6">
+    <div className="mx-auto max-w-7xl space-y-4">
+      <div className="luxury-skeleton h-12 w-52 rounded-full" />
+      <div className="luxury-skeleton h-[260px] rounded-[30px] sm:h-[360px]" />
+      <div className="grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((item) => <div key={item} className="luxury-skeleton h-44 rounded-[22px]" />)}</div>
+    </div>
+  </main>;
   return (
-    <main className="mx-auto max-w-7xl px-4 pb-20 pt-5 sm:px-7">
-      <div className="mb-5 flex items-start gap-2 rounded-xl border border-olive/15 bg-olive/5 px-3 py-2.5 text-[11px] leading-relaxed text-ink/70 sm:items-center sm:px-4 sm:text-xs">
-        <ShieldCheck className="mt-0.5 shrink-0 text-olive sm:mt-0" size={16} /><span>{t("security")}</span>
+    <main className="client-luxury mx-auto min-h-screen max-w-7xl px-4 pb-28 pt-5 sm:px-7 lg:pb-12">
+      <div className="mb-5 flex items-start gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.035] px-3 py-3 text-[11px] leading-relaxed text-white/55 backdrop-blur-xl sm:items-center sm:px-4 sm:text-xs">
+        <ShieldCheck className="mt-0.5 shrink-0 text-amber-400 sm:mt-0" size={16} /><span>{t("security")}</span>
       </div>
       {message && !currentOrder && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{message}</p>}
       {(table || !currentOrder) && <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          {table ? <span className="pill bg-white"><span className="h-2 w-2 rounded-full bg-olive" />{t("table")} №{table}</span> : <span className="pill bg-white">{t("counter")}</span>}
-          <span className="pill">{table || !takeaway ? t("dineIn") : t("takeaway")}</span>
+          {table ? <span className="luxury-pill"><span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,.8)]" />{t("table")} №{table}</span> : <span className="luxury-pill">{t("counter")}</span>}
+          <span className="luxury-pill !bg-amber-500/[0.12] !text-amber-200">{table || !takeaway ? t("dineIn") : t("takeaway")}</span>
         </div>
-        {!table && !currentOrder && <div className="flex rounded-full bg-white p-1 shadow-sm">
-          <button onClick={() => setTakeaway(false)} className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${!takeaway ? "bg-ink text-white" : "text-ink/55"}`}>{t("dineIn")}</button>
-          <button onClick={() => setTakeaway(true)} className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${takeaway ? "bg-ink text-white" : "text-ink/55"}`}>{t("takeaway")}</button>
+        {!table && !currentOrder && <div className="flex rounded-full border border-white/[0.07] bg-white/[0.045] p-1 backdrop-blur-xl">
+          <button onClick={() => setTakeaway(false)} className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${!takeaway ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg" : "text-white/45"}`}>{t("dineIn")}</button>
+          <button onClick={() => setTakeaway(true)} className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${takeaway ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg" : "text-white/45"}`}>{t("takeaway")}</button>
         </div>}
       </div>}
 
@@ -225,48 +233,48 @@ function MenuPage() {
         </div>
       </section> : <div className="grid gap-8 lg:grid-cols-[1fr_350px]">
         <section>
-          <div className="relative mb-7 overflow-hidden rounded-[26px] bg-ink px-6 py-8 text-white sm:px-10 sm:py-11">
-            <div className="relative z-10 max-w-xl">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-gold"><Sparkles size={13} />{t("popular")}</span>
-              <h1 className="max-w-lg text-4xl font-black leading-[1.03] tracking-tight sm:text-5xl">{t("heading")}</h1>
-              <p className="mt-3 max-w-sm text-sm text-white/65">{t("subtitle")}</p>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="luxury-hero relative mb-7 overflow-hidden rounded-[30px] px-6 py-8 text-white sm:px-10 sm:py-10">
+            <div className="relative z-10 max-w-[52%] sm:max-w-md">
+              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300/15 bg-amber-400/[0.08] px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-amber-300"><Sparkles size={13} />{t("popular")}</span>
+              <h1 className="text-4xl font-black leading-[1.01] tracking-[-0.045em] sm:text-6xl">{t("heading")}</h1>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">{t("subtitle")}</p>
+              <div className="mt-5 flex items-center gap-2 text-xs font-bold text-white/65"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,.8)]" />10–15 min</div>
             </div>
-            <span className="absolute -right-4 -top-8 select-none text-[150px] opacity-20 sm:right-6 sm:text-[185px]">🌯</span>
-            <span className="absolute bottom-4 right-36 hidden text-6xl sm:block">🥙</span>
-          </div>
+            <HeroVisual />
+          </motion.div>
           <div className="mb-4 flex items-end justify-between">
-            <div><p className="text-[10px] font-black uppercase tracking-[.16em] text-tomato">{t("menu")}</p><h2 className="mt-1 text-2xl font-black">{t("menuTitle")}</h2></div>
-            <span className="pill bg-white"><Clock3 size={13} /> {t("prepEta")}</span>
+            <div><p className="text-[10px] font-black uppercase tracking-[.16em] text-amber-400">{t("menu")}</p><h2 className="mt-1 text-2xl font-black text-white">{t("menuTitle")}</h2></div>
+            <span className="luxury-pill"><Clock3 size={13} /> {t("prepEta")}</span>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {kebabs.map((item, index) => <article key={item.id} className="panel group overflow-hidden p-4 transition hover:-translate-y-0.5 hover:shadow-soft">
+            {kebabs.map((item, index) => <motion.article key={item.id} className="luxury-dish-card group overflow-hidden p-4" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.06, type: "spring", stiffness: 180, damping: 20 }} whileHover={{ y: -5, rotateX: 1.5, rotateY: index % 2 ? -1.5 : 1.5 }} whileTap={{ scale: 0.97 }}>
               <div className="flex items-start gap-3">
-                <div className={`flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-2xl text-4xl ${index % 2 ? "bg-[#f4eee1]" : "bg-[#f9e9df]"}`}>{item.emoji}</div>
+                <div className={`luxury-food-thumb flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-2xl text-4xl ${index % 2 ? "from-amber-500/15" : "from-orange-500/15"}`}>{item.emoji}</div>
                 <div className="min-w-0 flex-1 pt-1">
-                  <h3 className="text-[15px] font-extrabold">{itemText(item).name}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink/55">{itemText(item).description}</p>
+                  <h3 className="text-[15px] font-extrabold text-white">{itemText(item).name}</h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/45">{itemText(item).description}</p>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-sm font-black">{t("from")} {formatter.format(item.price)}</span>
-                    <button onClick={() => openProduct(item)} className="flex h-8 items-center gap-1 rounded-full bg-ink px-3 text-[11px] font-bold text-white transition group-hover:bg-tomato">{t("add")} <Plus size={13} /></button>
+                    <span className="luxury-price text-sm font-black">{t("from")} {formatter.format(item.price)}</span>
+                    <motion.button whileTap={{ scale: 0.9 }} onClick={() => openProduct(item)} className="flex h-8 items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-3 text-[11px] font-bold text-white shadow-[0_8px_24px_rgba(234,88,12,.25)]">{t("add")} <Plus size={13} /></motion.button>
                   </div>
                 </div>
               </div>
-            </article>)}
+            </motion.article>)}
           </div>
           {extras.length > 0 && <div className="mt-8">
-            <h2 className="mb-3 text-lg font-black">{t("upsell")}</h2>
+            <h2 className="mb-3 text-lg font-black text-white">{t("upsell")}</h2>
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
-              {extras.map((item) => <div key={item.id} className="panel flex flex-col items-center p-3 text-center">
+              {extras.map((item) => <motion.button key={item.id} whileTap={{ scale: 0.97 }} onClick={() => addUpsell(item)} className="luxury-upsell flex flex-col items-center p-3 text-center">
                 <span className="text-3xl">{item.emoji}</span><span className="mt-2 text-xs font-extrabold">{itemText(item).name}</span><span className="mt-1 text-xs text-ink/55">{formatter.format(item.price)}</span>
-                <button onClick={() => addUpsell(item)} className="mt-2 rounded-full bg-[#f2f1eb] px-3 py-1.5 text-[10px] font-extrabold hover:bg-tomato hover:text-white">{t("addOne")}</button>
-              </div>)}
-            </div>
-          </div>}
+                <span className="mt-2 rounded-full border border-amber-400/20 bg-amber-400/[0.08] px-3 py-1.5 text-[10px] font-extrabold text-amber-300">{t("addOne")}</span>
+              </motion.button>)}
+             </div>
+           </div>}
         </section>
 
         <aside className="h-fit lg:sticky lg:top-[88px]">
-          <div className="panel p-5">
-            <div className="mb-4 flex items-center justify-between"><h2 className="flex items-center gap-2 text-lg font-black"><ShoppingBag size={18} />{t("cart")}</h2><span className="pill">{cart.reduce((sum, item) => sum + item.quantity, 0)}</span></div>
+          <motion.div layout className="luxury-cart p-5">
+            <div className="mb-4 flex items-center justify-between"><h2 className="flex items-center gap-2 text-lg font-black text-white"><ShoppingBag size={18} />{t("cart")}</h2><motion.span key={cart.reduce((sum, item) => sum + item.quantity, 0)} initial={{ scale: 0.7 }} animate={{ scale: [1, 1.24, 1] }} transition={{ type: "spring", stiffness: 260, damping: 12 }} className="cart-count">{cart.reduce((sum, item) => sum + item.quantity, 0)}</motion.span></div>
             {!cart.length ? <div className="rounded-2xl bg-[#f7f6f1] py-8 text-center">
               <span className="text-3xl">🛍️</span><p className="mt-2 text-sm font-bold text-ink/50">{t("emptyCart")}</p>
             </div> : <div className="divide-y divide-black/5">
@@ -282,13 +290,22 @@ function MenuPage() {
               <button onClick={placeOrder} disabled={submitting} className="primary-btn mt-4 w-full">{submitting ? "…" : t("checkout")} <ArrowRight size={16} /></button>
               <p className="mt-2 text-center text-[10px] leading-relaxed text-ink/50">{t("paymentNote")}</p>
             </div>}
-          </div>
+          </motion.div>
         </aside>
       </div>}
 
-      {activeProduct && <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/55 p-0 backdrop-blur-sm sm:items-center sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProduct(null); }}>
-        <div role="dialog" aria-modal="true" aria-label={t("customize")} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[24px] bg-white p-5 sm:rounded-[24px] sm:p-7">
-          <div className="mb-5 flex items-start justify-between"><div className="flex items-center gap-3"><span className="text-4xl">{activeProduct.emoji}</span><div><h2 className="text-xl font-black">{t("customize")}</h2><p className="text-xs text-ink/55">{itemText(activeProduct).name}</p></div></div><button onClick={() => setActiveProduct(null)} aria-label={t("close")} className="rounded-full bg-[#f2f1eb] p-2"><X size={17} /></button></div>
+      {cart.length > 0 && !currentOrder && <motion.div initial={{ y: 120, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mobile-checkout">
+        <button onClick={placeOrder} disabled={submitting} className="mobile-checkout-button">
+          <span><small>{cart.reduce((sum, item) => sum + item.quantity, 0)} × {t("cart")}</small><strong>{formatter.format(total)}</strong></span>
+          <span>{submitting ? "…" : t("checkout")} <ArrowRight size={17} /></span>
+        </button>
+      </motion.div>}
+
+      <AnimatePresence>
+      {activeProduct && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-md sm:items-center sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProduct(null); }}>
+        <motion.div initial={{ y: 80, scale: 0.96, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 80, scale: 0.96, opacity: 0 }} transition={{ type: "spring", stiffness: 220, damping: 24 }} role="dialog" aria-modal="true" aria-label={t("customize")} className="luxury-modal max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[24px] p-5 sm:rounded-[24px] sm:p-7">
+          <div className="mb-5 flex items-start justify-between"><div className="flex items-center gap-3"><span className="text-4xl">{activeProduct.emoji}</span><div><h2 className="text-xl font-black text-white">{t("customize")}</h2><p className="text-xs text-white/45">{itemText(activeProduct).name}</p></div></div><button onClick={() => setActiveProduct(null)} aria-label={t("close")} className="rounded-full border border-white/10 bg-white/[0.07] p-2 text-white"><X size={17} /></button></div>
+          <ConfigPreview size={custom.size} meat={custom.meat} sauce={custom.sauce} modifiers={custom.modifiers} />
           <fieldset className="mb-5"><legend className="mb-2 text-xs font-black uppercase tracking-wider">{t("size")}</legend><div className="grid grid-cols-3 gap-2">
             {[["small", t("small"), 0], ["large", t("large"), 5], ["mega", t("mega"), 9]].map(([key, label, amount]) => <button key={key} onClick={() => setCustom({ ...custom, size: String(key) })} className={`choice ${custom.size === key ? "choice-active" : ""}`}><span className="block">{label}</span><span className="mt-1 block text-[10px] opacity-60">{Number(amount) ? `+${amount} zł` : "0 zł"}</span></button>)}
           </div></fieldset>
@@ -302,10 +319,12 @@ function MenuPage() {
             {[[ "noOnion", t("noOnion"), 0], ["noTomato", t("noTomato"), 0], ["double", t("doubleMeat"), 6], ["feta", t("feta"), 3], ["jalapeno", t("jalapeno"), 2]].map(([key, label, price]) => <label key={String(key)} className="flex cursor-pointer items-center justify-between rounded-xl bg-[#f7f6f1] px-3 py-2.5 text-xs font-bold"><span><input type="checkbox" className="mr-2 accent-tomato" checked={custom.modifiers.includes(String(key))} onChange={(event) => setCustom({ ...custom, modifiers: event.target.checked ? [...custom.modifiers, String(key)] : custom.modifiers.filter((mod) => mod !== key) })} />{label}</span><span className="text-ink/50">{Number(price) ? `+${price} zł` : ""}</span></label>)}
           </div></fieldset>
           <button onClick={addConfigured} className="primary-btn mt-6 w-full">{t("addToCart")} · {formatter.format(configurePrice(activeProduct, custom))}</button>
-        </div>
-      </div>}
-      {reviewOpen && currentOrder && <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget && !reviewSubmitting) setReviewOpen(false); }}>
-        <section role="dialog" aria-modal="true" aria-labelledby="review-modal-title" className="w-full max-w-md rounded-[24px] bg-white p-5 shadow-soft sm:p-7">
+        </motion.div>
+      </motion.div>}
+      </AnimatePresence>
+      <AnimatePresence>
+      {reviewOpen && currentOrder && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md" onMouseDown={(event) => { if (event.target === event.currentTarget && !reviewSubmitting) setReviewOpen(false); }}>
+        <motion.section initial={{ y: 40, scale: 0.96, opacity: 0 }} animate={{ y: 0, scale: 1, opacity: 1 }} exit={{ y: 40, scale: 0.96, opacity: 0 }} transition={{ type: "spring", stiffness: 220, damping: 24 }} role="dialog" aria-modal="true" aria-labelledby="review-modal-title" className="luxury-modal w-full max-w-md rounded-[24px] p-5 sm:p-7">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[.16em] text-tomato">{t("reviewOrderNo")} #{currentOrder.number}</p>
@@ -348,8 +367,9 @@ function MenuPage() {
             </div>
             <button type="button" onClick={() => setReviewOpen(false)} className="primary-btn mt-5 w-full">{t("close")}</button>
           </div>}
-        </section>
-      </div>}
+        </motion.section>
+      </motion.div>}
+      </AnimatePresence>
     </main>
   );
 }
