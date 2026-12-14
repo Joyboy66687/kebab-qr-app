@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+build/
+.env*
+!.env.example
+npm-debug.log*
+data/db.json
+data/db.json.*.tmp

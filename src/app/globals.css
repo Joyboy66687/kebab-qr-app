@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f5ef; color: #1d261f; font-family: Arial, Helvetica, sans-serif; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.header-link { align-items: center; gap: 6px; border-radius: 999px; padding: 9px 11px; font-size: 12px; font-weight: 700; color: rgba(29,38,31,.7); transition: background .2s, color .2s; }
+.header-link:hover, .demo-link:hover { background: #f4f1e9; color: #e65332; }
+.demo-link { border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 700; }
+.panel { border: 1px solid rgba(29,38,31,.08); border-radius: 22px; background: white; box-shadow: 0 8px 26px rgba(34,41,31,.04); }
+.choice { border: 1px solid rgba(29,38,31,.13); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; transition: .15s ease; }
+.choice-active { border-color: #e65332; background: #fff3ef; color: #cf4528; box-shadow: inset 0 0 0 1px #e65332; }
+.primary-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; background: #e65332; padding: 13px 18px; color: white; font-size: 14px; font-weight: 800; transition: transform .15s, background .15s; }
+.primary-btn:hover { transform: translateY(-1px); background: #d94728; }
+.primary-btn:disabled { cursor: not-allowed; opacity: .45; transform: none; }
+.soft-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 12px; background: #f2f1eb; padding: 10px 14px; font-size: 13px; font-weight: 700; transition: background .15s; }
+.soft-btn:hover { background: #e9e7de; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; background: #f2f1eb; padding: 6px 10px; font-size: 11px; font-weight: 700; }
+.input { width: 100%; border: 1px solid rgba(29,38,31,.14); border-radius: 12px; background: white; padding: 11px 12px; outline: none; }
+.input:focus { border-color: #e65332; box-shadow: 0 0 0 3px rgba(230,83,50,.12); }
+.print-card { break-inside: avoid; }
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .print-grid { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 12mm; }
+  .print-card { border: 1px dashed #888 !important; box-shadow: none !important; color: #111 !important; }
+}
