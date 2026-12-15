@@ -1,0 +1,11 @@
+FOCUS: BUSINESS VALUE
+RU: AI & Web Developer | MVP, Telegram-боты и n8n-автоматизация для малого бизнеса и стартапов | Next.js, Python, APIs
+EN: AI & Web Developer | MVPs, Telegram bots and n8n automation for startups and small businesses | Next.js, Python, APIs
+
+FOCUS: SPEED
+RU: Создаю рабочие MVP за недели: веб-приложения, Telegram-боты и AI-автоматизация для реальных бизнес-процессов
+EN: Building working MVPs in weeks: web applications, Telegram bots and AI automation for real business processes
+
+FOCUS: MODERN / BOLD
+RU: От идеи до работающего продукта: web MVP, AI-интеграции, Telegram и n8n для тех, кто не хочет ждать год
+EN: From idea to working product: web MVPs, AI integrations, Telegram and n8n for teams that move fast

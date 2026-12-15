@@ -1,0 +1,11 @@
+<svg width="1584" height="396" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1584" height="396" fill="#090A0C"/>
+  <circle cx="1340" cy="70" r="220" fill="#B8FF5A" opacity=".08"/>
+  <circle cx="150" cy="350" r="260" fill="#4F46E5" opacity=".05"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="90" y="112" fill="#B8FF5A" font-size="22" font-weight="700" letter-spacing="3">STANISLAV YERESHCHENKO</text>
+    <text x="90" y="205" fill="#F4F4F5" font-size="58" font-weight="800">AI, WEB &amp; AUTOMATION</text>
+    <text x="90" y="260" fill="#A8ABB4" font-size="30" font-weight="500">MVP • Telegram bots • n8n integrations</text>
+    <text x="90" y="320" fill="#B8FF5A" font-size="24" font-weight="700">Portfolio: joyboy66687.github.io/kebab-qr-app/portfolio/</text>
+  </g>
+</svg>

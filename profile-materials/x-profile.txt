@@ -1,0 +1,14 @@
+DISPLAY NAME
+Stanislav Yereshcheko
+
+X HANDLE
+@...
+
+BIO EN
+AI & Web Developer | MVPs, Telegram bots and n8n automations | Building practical digital products for real businesses
+
+BIO RU
+AI и web-разработка | MVP, Telegram-боты и n8n-автоматизация | Создаю рабочие цифровые решения для бизнеса
+
+PINNED POST
+Я делаю MVP и AI-автоматизации для бизнеса: веб-приложения, Telegram-боты и n8n-сценарии. Портфолио: https://joyboy66687.github.io/kebab-qr-app/portfolio/

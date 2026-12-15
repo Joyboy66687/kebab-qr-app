@@ -1,0 +1,20 @@
+ROLE
+AI & Web Developer / Founder Tools / MVP Development
+
+HEADLINE
+I build web MVPs, Telegram bots and AI/n8n automations for startups and small businesses.
+
+ABOUT
+I help founders and product teams turn a specific problem into a working MVP. My experience includes Next.js, Python, Telegram APIs, n8n, Google Calendar integrations, WebSockets, SQLite and AI APIs. I focus on fast delivery, clear interfaces and practical architecture.
+
+OPEN TO
+- Contract / freelance MVP projects
+- Product collaboration
+- AI and automation work
+- Telegram bot development
+
+PORTFOLIO
+https://joyboy66687.github.io/kebab-qr-app/portfolio/
+
+GITHUB
+https://github.com/Joyboy66687
