@@ -7,6 +7,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useApp } from "@/lib/app-context";
 import { translate } from "@/lib/translations";
 import type { MenuItem, Review } from "@/lib/types";
+import { motion } from "framer-motion";
 
 type QrCard = { label: string; url: string; isCounter?: boolean };
 
@@ -40,7 +41,7 @@ export default function AdminPage() {
         }
       } catch (error) {
         if (active) {
-          setReviewsError(error instanceof Error ? error.message : "Could not load reviews.");
+          setReviewsError(error instanceof Error ? error.message : translate(language, "saveReviewError"));
           console.error("Could not load reviews for the admin panel.", error);
         }
       }
@@ -51,7 +52,7 @@ export default function AdminPage() {
       active = false;
       clearTimeout(timer);
     };
-  }, [unlocked, adminTab, adminPin, loadReviews]);
+  }, [unlocked, adminTab, adminPin, loadReviews, language]);
 
   const sortedMenu = useMemo(() => [...data.menu].sort((a, b) => a.category.localeCompare(b.category)), [data.menu]);
   const categoryLabel = (category: MenuItem["category"]) => category === "kebab" ? t("food") : category === "side" ? t("sides") : t("drinks");
@@ -103,7 +104,7 @@ export default function AdminPage() {
       setToast(t("menuUpdated"));
       window.setTimeout(() => setToast(""), 2500);
     } catch (error) {
-      setAdminError(error instanceof Error ? error.message : "Could not save menu item.");
+      setAdminError(error instanceof Error ? error.message : t("saveMenuError"));
       console.error("Could not save menu item.", error);
     }
   };
@@ -112,7 +113,7 @@ export default function AdminPage() {
       await updateMenu(data.menu.map((current) => current.id === item.id ? { ...current, available: !current.available } : current), adminPin);
       setAdminError("");
     } catch (error) {
-      setAdminError(error instanceof Error ? error.message : "Could not update menu availability.");
+      setAdminError(error instanceof Error ? error.message : t("saveMenuError"));
       console.error("Could not update menu availability.", error);
     }
   };
@@ -121,7 +122,7 @@ export default function AdminPage() {
       await updateMenu(data.menu.filter((item) => item.id !== id), adminPin);
       setAdminError("");
     } catch (error) {
-      setAdminError(error instanceof Error ? error.message : "Could not remove menu item.");
+      setAdminError(error instanceof Error ? error.message : t("saveMenuError"));
       console.error("Could not remove menu item.", error);
     }
   };
@@ -134,7 +135,7 @@ export default function AdminPage() {
       setToast(t("settingsSaved"));
       window.setTimeout(() => setToast(""), 2500);
     } catch (error) {
-      setAdminError(error instanceof Error ? error.message : "Could not save settings.");
+      setAdminError(error instanceof Error ? error.message : t("saveSettingsError"));
       console.error("Could not save admin settings.", error);
     }
   };
@@ -161,9 +162,15 @@ export default function AdminPage() {
       <div className="flex gap-2"><Link href="/kitchen" className="soft-btn">↗ {t("kitchen")}</Link><Link href="/" className="soft-btn">↗ {t("menu")}</Link></div>
     </div>
     {adminError && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{adminError}</p>}
-    <nav role="tablist" aria-label={t("admin")} className="mb-5 flex w-fit gap-1 rounded-full bg-[#ecebe4] p-1">
-      <button role="tab" aria-selected={adminTab === "menu"} onClick={() => setAdminTab("menu")} className={`rounded-full px-4 py-2 text-xs font-extrabold transition ${adminTab === "menu" ? "bg-white text-ink shadow-sm" : "text-ink/55"}`}>{t("menuAndQr")}</button>
-      <button role="tab" aria-selected={adminTab === "feedback"} onClick={() => setAdminTab("feedback")} className={`rounded-full px-4 py-2 text-xs font-extrabold transition ${adminTab === "feedback" ? "bg-white text-ink shadow-sm" : "text-ink/55"}`}>{t("feedbackTab")}{reviews.length > 0 && <span className="ml-2 rounded-full bg-tomato px-1.5 py-0.5 text-[9px] text-white">{reviews.length}</span>}</button>
+    <nav role="tablist" aria-label={t("admin")} className="mb-5 flex w-fit gap-1 rounded-full border border-stone-200 bg-white p-1 shadow-sm">
+      <button role="tab" aria-selected={adminTab === "menu"} onClick={() => setAdminTab("menu")} className="relative rounded-full px-4 py-2 text-xs font-extrabold transition">
+        {adminTab === "menu" && <motion.span layoutId="activeAdminTab" className="absolute inset-0 rounded-full bg-[#1A241E]" transition={{ type: "spring", stiffness: 350, damping: 28 }} />}
+        <span className={`relative ${adminTab === "menu" ? "text-white" : "text-stone-500"}`}>{t("menuAndQr")}</span>
+      </button>
+      <button role="tab" aria-selected={adminTab === "feedback"} onClick={() => setAdminTab("feedback")} className="relative rounded-full px-4 py-2 text-xs font-extrabold transition">
+        {adminTab === "feedback" && <motion.span layoutId="activeAdminTab" className="absolute inset-0 rounded-full bg-[#1A241E]" transition={{ type: "spring", stiffness: 350, damping: 28 }} />}
+        <span className={`relative ${adminTab === "feedback" ? "text-white" : "text-stone-500"}`}>{t("feedbackTab")}{reviews.length > 0 && <span className="ml-2 rounded-full bg-orange-600 px-1.5 py-0.5 text-[9px] text-white">{reviews.length}</span>}</span>
+      </button>
     </nav>
     {adminTab === "menu" && <div className="grid items-start gap-5 lg:grid-cols-[1.05fr_.95fr]">
       <section className="panel no-print p-4 sm:p-6">

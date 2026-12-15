@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { initialMenu } from "./menu";
 import type { AppData, AppSettings, Language, MenuItem, Order, Review } from "./types";
+import { translate } from "./translations";
 
 const LANG_KEY = "kebab-club-language";
 const LANGUAGE_EVENT = "kebab-language-change";
@@ -71,7 +72,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         await refresh();
       } catch (error) {
         if (active) {
-          const message = error instanceof Error ? error.message : "Could not connect to the server.";
+          const message = error instanceof Error ? error.message : translate(language, "syncError");
           setApiError(message);
           console.error("Could not synchronize app data.", error);
         }
@@ -86,7 +87,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       active = false;
       clearTimeout(timer);
     };
-  }, [refresh]);
+  }, [refresh, language]);
 
   const saveOrder = useCallback(async (order: Omit<Order, "id" | "number" | "createdAt" | "status">) => {
     try {
@@ -95,11 +96,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setApiError("");
       return created;
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not create order.";
+      const message = error instanceof Error ? error.message : translate(language, "createOrderError");
       setApiError(message);
       throw error;
     }
-  }, []);
+  }, [language]);
 
   const updateOrder = useCallback(async (id: string, status: Order["status"], kitchenPin: string) => {
     try {
@@ -119,11 +120,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       setApiError("");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not update order.";
+      const message = error instanceof Error ? error.message : translate(language, "updateOrderError");
       setApiError(message);
       throw error;
     }
-  }, []);
+  }, [language]);
 
   const updateMenu = useCallback(async (menu: MenuItem[], adminPin: string) => {
     try {
@@ -135,11 +136,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setData((current) => ({ ...current, menu: saved }));
       setApiError("");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save menu.";
+      const message = error instanceof Error ? error.message : translate(language, "saveMenuError");
       setApiError(message);
       throw error;
     }
-  }, []);
+  }, [language]);
 
   const updateSettings = useCallback(async (settings: AppSettings, adminPin: string) => {
     try {
@@ -151,11 +152,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setData((current) => ({ ...current, settings: saved }));
       setApiError("");
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save settings.";
+      const message = error instanceof Error ? error.message : translate(language, "saveSettingsError");
       setApiError(message);
       throw error;
     }
-  }, []);
+  }, [language]);
 
   const loadReviews = useCallback((adminPin: string) => requestJson<Review[]>("/api/reviews", {
     headers: { "x-admin-pin": adminPin },
@@ -166,11 +167,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setApiError("");
       return saved;
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save review.";
+      const message = error instanceof Error ? error.message : translate(language, "saveReviewError");
       setApiError(message);
       throw error;
     }
-  }, []);
+  }, [language]);
 
   const setLanguage = useCallback((next: Language) => {
     try {

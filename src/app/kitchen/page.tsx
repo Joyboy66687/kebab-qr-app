@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bell, Check, ChefHat, CircleDollarSign, Clock3, LockKeyhole, PackageCheck, Volume2, VolumeX, X } from "lucide-react";
 import type { FormEvent } from "react";
+import { motion } from "framer-motion";
 import { useApp } from "@/lib/app-context";
 import { translate } from "@/lib/translations";
 import type { Order, OrderStatus } from "@/lib/types";
@@ -81,7 +82,7 @@ export default function KitchenPage() {
     data.orders.forEach((order) => seen.current?.add(order.id));
   }, [data.orders, loaded, soundOn]);
 
-  if (!loaded) return <main className="min-h-screen" />;
+  if (!loaded) return <main className="min-h-screen bg-[#F7F5F0]" />;
   const today = now ? new Date(now).toDateString() : "";
   const shiftOrders = data.orders.filter((order) => new Date(order.createdAt).toDateString() === today && order.status !== "cancelled");
   const revenue = shiftOrders.filter((order) => order.status !== "pending").reduce((sum, order) => sum + order.total, 0);
@@ -133,12 +134,12 @@ export default function KitchenPage() {
     </form>
   </main>;
 
-  return <main className="min-h-[calc(100vh-68px)] bg-[#f0efe9] px-4 py-6 sm:px-7">
+  return <motion.main initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="min-h-[calc(100vh-68px)] bg-[#F7F5F0] px-4 py-6 sm:px-7">
     <div className="mx-auto max-w-[1500px]">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div><p className="text-[10px] font-black uppercase tracking-[.18em] text-tomato">{t("shift")}</p><h1 className="mt-1 flex items-center gap-2 text-3xl font-black"><ChefHat size={27} />{t("kitchen")}</h1></div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-white px-3 py-2 text-xs font-bold text-ink/60 shadow-sm">{t("live")} · {now ? new Date(now).toLocaleTimeString(language === "PL" ? "pl-PL" : language === "UK" ? "uk-UA" : language === "RU" ? "ru-RU" : "en-GB", { hour: "2-digit", minute: "2-digit" }) : "--:--"}</span>
+          <span className="rounded-full bg-white px-3 py-2 text-xs font-bold text-ink/60 shadow-sm">{t("live")} · {now ? new Date(now).toLocaleTimeString(language === "PL" ? "pl-PL" : language === "UK" ? "uk-UA" : language === "RU" ? "ru-RU" : "en-GB", { hour: "2-digit", minute: "2-digit" }) : t("timePlaceholder")}</span>
           <button onClick={toggleSound} className="soft-btn !py-2 text-xs" aria-pressed={soundOn}>{soundOn ? <Volume2 size={15} className="text-olive" /> : <VolumeX size={15} className="text-ink/45" />}{soundOn ? t("audioOn") : t("enableAudio")}</button>
         </div>
         {actionError && <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{actionError}</p>}
@@ -162,7 +163,7 @@ export default function KitchenPage() {
             </header>
             <div className="grid gap-3">
               {!orders.length && <div className="rounded-2xl border border-dashed border-ink/15 bg-white/50 px-4 py-9 text-center"><p className="text-sm font-bold text-ink/45">{t("emptyKitchen")}</p><p className="mt-1 text-xs text-ink/35">{t("clearDemo")}</p></div>}
-              {orders.map((order) => <article key={order.id} className={`overflow-hidden rounded-[20px] border border-black/5 bg-white shadow-sm ${column.status === "pending" ? "ring-1 ring-[#f1cd77]" : ""}`}>
+              {orders.map((order) => <motion.article layout key={order.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ type: "spring", stiffness: 260, damping: 24 }} className={`overflow-hidden rounded-[20px] border border-stone-200 bg-white shadow-[0_10px_30px_rgba(20,20,20,.06)] ${column.status === "pending" ? "ring-1 ring-amber-200" : ""}`}>
                 <div className={`flex items-center justify-between px-4 py-3 ${column.status === "pending" ? "bg-[#fff8e4]" : column.status === "cooking" ? "bg-[#edf6fc]" : "bg-[#edf8ee]"}`}>
                   <span className="text-3xl font-black tracking-tight">#{order.number}</span>
                   <span className="text-right"><span className="block rounded-full bg-white/80 px-2.5 py-1 text-[10px] font-extrabold">{order.source === "table" ? `${t("sourceTable")} №${order.table}` : t("sourceCounter")}</span><span className="mt-1 block text-[10px] font-bold text-ink/50">{formatAge(order.createdAt)}</span></span>
@@ -170,7 +171,7 @@ export default function KitchenPage() {
                 <div className="p-4">
                   <div className="mb-3 flex gap-2">
                     <span className="pill">{order.type === "dine-in" ? t("dineTag") : t("takeTag")}</span>
-                    {column.status === "cooking" && <span className="pill bg-[#e8f4fd] text-[#327db4]"><Clock3 size={12} />{t("cookingTimer")}: {formatPrepTime(order.createdAt)}′</span>}
+                    {column.status === "cooking" && <span className="pill bg-[#e8f4fd] text-[#327db4]"><Clock3 size={12} />{t("cookingTimer")}: {formatPrepTime(order.createdAt)} {t("minutesShort")}</span>}
                   </div>
                   <ul className="space-y-3">
                     {order.items.map((item) => {
@@ -192,7 +193,7 @@ export default function KitchenPage() {
                   {column.status === "cooking" && <button onClick={() => void move(order, "ready")} className="mt-3 w-full rounded-xl bg-[#317fb6] px-3 py-3 text-xs font-extrabold text-white hover:bg-[#286b9b]"><PackageCheck size={15} className="mr-1 inline" />{t("readyButton")}</button>}
                   {column.status === "ready" && <button onClick={() => void move(order, "completed")} className="mt-3 w-full rounded-xl bg-olive px-3 py-3 text-xs font-extrabold text-white hover:bg-[#52663a]"><Check size={15} className="mr-1 inline" />{t("complete")}</button>}
                 </div>
-              </article>)}
+              </motion.article>)}
             </div>
           </section>;
         })}
@@ -202,5 +203,5 @@ export default function KitchenPage() {
         <div className="mt-3 flex flex-wrap gap-2">{data.orders.filter((order) => order.status === "completed").slice(0, 12).map((order) => <span key={order.id} className="pill">#{order.number} · {money.format(order.total)}</span>)}</div>
       </details>}
     </div>
-  </main>;
+  </motion.main>;
 }

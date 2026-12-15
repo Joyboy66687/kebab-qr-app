@@ -1,0 +1,58 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "portfolio/**"
+      - ".github/workflows/deploy-portfolio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}portfolio/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare portfolio site
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -R portfolio dist/portfolio
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <html lang="ru">
+            <head>
+              <meta charset="UTF-8">
+              <meta http-equiv="refresh" content="0; url=./portfolio/">
+              <title>Stanislav Yereshcheko</title>
+              <script>window.location.replace("./portfolio/");</script>
+            </head>
+            <body></body>
+          </html>
+          EOF
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload portfolio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy portfolio
+        id: deployment
+        uses: actions/deploy-pages@v4
